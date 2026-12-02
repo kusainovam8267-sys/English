@@ -51,10 +51,10 @@ export const COURSE: Unit[] = [
           lb("Hello, I am Tom", ["goodbye", "yes"]),
         ]),
       lesson("u1l2", "My name is…", "Меня зовут…",
-        [v("name", "имя", "📛"), v("thank you", "спасибо", "🙏"), v("please", "пожалуйста", "🥺"), v("friend", "друг", "🧑‍🤝‍🧑")],
+        [v("name", "имя", "🏷️"), v("thank you", "спасибо", "🙏"), v("please", "пожалуйста", "🥺"), v("friend", "друг", "🧑‍🤝‍🧑")],
         [
           lc("thank you", "Что значит эта фраза?", [o("пожалуйста", "🥺"), o("спасибо", "🙏"), o("друг", "🧑‍🤝‍🧑")], 1),
-          lc("friend", "Выбери картинку", [o("друг", "🧑‍🤝‍🧑"), o("имя", "📛"), o("нет", "👎")], 0),
+          lc("friend", "Выбери картинку", [o("друг", "🧑‍🤝‍🧑"), o("имя", "🏷️"), o("нет", "👎")], 0),
           rd("New friend", ["A: Hi! What is your name?", "B: My name is Lily.", "A: Nice to meet you, Lily!", "B: Thank you!"], [
             rq("What is her name?", ["Lily", "Tom", "Kate"], 0, "Как её зовут?"),
           ]),

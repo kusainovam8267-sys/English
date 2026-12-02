@@ -11,6 +11,8 @@ import {
   PLACEMENT_LENGTH, estimateLevel, nextDifficulty, pickQuestion, type PlacementAnswer, type PlacementQuestion,
 } from "@/content/placement";
 import { LEVEL_LABEL, type Level } from "@/lib/types";
+import { Emoji } from "@/components/Emoji";
+import { isEmojiOnly } from "@/lib/emoji";
 
 const LEVEL_TEXT: Record<Level, string> = {
   preA1: "Начнём с самых первых слов и фраз.",
@@ -84,7 +86,7 @@ export default function Placement() {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 py-6">
       {phase === "intro" && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-1 flex-col justify-center text-center">
-          <div className="text-6xl">🧭</div>
+          <div><Emoji e="🧭" size={96} /></div>
           <h1 className="mt-4 text-2xl font-bold">Определим твой уровень</h1>
           <p className="mt-2 muted">{PLACEMENT_LENGTH} коротких вопросов: картинки, аудио и грамматика. Вопросы подстраиваются под тебя — не переживай, если что-то сложно.</p>
           <div className="mt-8 grid gap-3">
@@ -104,7 +106,7 @@ export default function Placement() {
               <p className="text-sm font-semibold muted">Вопрос {answers.length + 1} из {PLACEMENT_LENGTH}</p>
               <h2 className="mt-1 text-xl font-bold">{q.promptRu}</h2>
               <div className="my-8 flex flex-col items-center gap-4">
-                {q.emoji && <div className="text-8xl">{q.emoji}</div>}
+                {q.emoji && <Emoji e={q.emoji} size={150} />}
                 {q.audio && <SpeakButton text={q.audio} size="lg" />}
                 {q.text && <p className="card w-full p-4 text-center text-lg font-medium">{q.text}</p>}
               </div>
@@ -113,7 +115,7 @@ export default function Placement() {
                   const state = picked === null ? "" : i === q.answer ? "!border-green-500 !bg-green-500/15" : i === picked ? "!border-red-500 !bg-red-500/15" : "opacity-60";
                   return (
                     <button key={i} onClick={() => choose(i)} className={`card flex items-center justify-between p-4 text-left text-lg font-medium transition active:scale-[0.98] ${state}`}>
-                      <span className={/^[\p{Emoji}\s]+$/u.test(opt) ? "text-3xl" : ""}>{opt}</span>
+                      <span>{isEmojiOnly(opt) ? <Emoji e={opt} size={48} label="" /> : opt}</span>
                       {picked !== null && i === q.answer && <Check className="text-green-600" />}
                       {picked === i && i !== q.answer && <X className="text-red-600" />}
                     </button>
@@ -127,7 +129,7 @@ export default function Placement() {
 
       {phase === "result" && result && (
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-1 flex-col justify-center text-center">
-          <div className="text-6xl">🎯</div>
+          <div><Emoji e="🎯" size={96} /></div>
           <p className="mt-4 muted">Твой уровень</p>
           <h1 className="text-3xl font-extrabold accent">{LEVEL_LABEL[result]}</h1>
           <p className="mt-3">{LEVEL_TEXT[result]}</p>

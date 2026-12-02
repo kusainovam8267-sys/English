@@ -8,6 +8,7 @@ import { useApp } from "@/lib/store";
 import { isUnlocked, nextLessonId } from "@/lib/progress";
 import { mode, playerLevel } from "@/lib/mode";
 import { LEVEL_LABEL } from "@/lib/types";
+import { Emoji } from "@/components/Emoji";
 
 const OFFSETS = [0, 56, 80, 56, 0, -56, -80, -56];
 
@@ -33,7 +34,7 @@ function LearnMap() {
         <div className="card mb-6 flex items-center gap-4 p-4">
           <div className="grid h-12 w-12 place-items-center rounded-full text-lg font-bold text-white" style={{ background: "var(--accent)" }}>{pl.level}</div>
           <div className="flex-1">
-            <p className="text-sm font-semibold">{m.showStreak && learner.streak > 0 ? `🔥 ${learner.streak} дн. подряд · ` : ""}Уровень {pl.level}</p>
+            <p className="text-sm font-semibold">{m.showStreak && learner.streak > 0 ? <><Emoji e="🔥" /> {learner.streak} дн. подряд · </> : ""}Уровень {pl.level}</p>
             <div className="mt-1.5 h-2 overflow-hidden rounded-full" style={{ background: "var(--line)" }}>
               <div className="h-full rounded-full" style={{ width: `${Math.round(pl.progress * 100)}%`, background: "var(--accent)" }} />
             </div>
@@ -46,7 +47,7 @@ function LearnMap() {
         <section key={unit.id} className="mb-10">
           <div className={`mb-6 rounded-[var(--radius)] bg-gradient-to-r ${unit.color} p-4 text-white shadow-pop`}>
             <p className="text-xs font-semibold uppercase tracking-wide opacity-90">Unit {unit.order} · {LEVEL_LABEL[unit.level]}</p>
-            <h2 className="mt-0.5 flex items-center gap-2 text-xl font-bold"><span>{unit.emoji}</span>{unit.title}</h2>
+            <h2 className="mt-0.5 flex items-center gap-2 text-xl font-bold"><Emoji e={unit.emoji} size={34} />{unit.title}</h2>
             <p className="text-sm opacity-90">{unit.titleRu}</p>
           </div>
           <div className="flex flex-col items-center gap-5">
@@ -67,7 +68,7 @@ function LearnMap() {
                     className={`grid place-items-center rounded-full shadow-pop ${learner.ageMode === "kids" ? "h-24 w-24" : "h-20 w-20"} ${open ? "text-white" : "muted"}`}
                     style={{ background: done ? "#16a34a" : open ? "var(--accent)" : "var(--line)" }}
                   >
-                    {done ? <Check size={36} /> : open ? (isNext ? <Play size={34} fill="currentColor" /> : <span className="text-3xl">{lesson.vocab[0]?.emoji}</span>) : <Lock size={28} />}
+                    {done ? <Check size={36} /> : open ? (isNext ? <Play size={34} fill="currentColor" /> : (lesson.vocab[0] ? <Emoji e={lesson.vocab[0].emoji} size={learner.ageMode === "kids" ? 56 : 46} /> : null)) : <Lock size={28} />}
                   </div>
                   <p className="mt-2 max-w-[9rem] text-center text-sm font-semibold leading-tight">{lesson.title}</p>
                   <p className="max-w-[9rem] text-center text-xs muted">{lesson.titleRu}</p>

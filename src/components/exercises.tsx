@@ -6,6 +6,7 @@ import { SpeakButton } from "./SpeakButton";
 import { TappableText, WordPopover } from "./WordPopover";
 import { listen, speak, sttSupported } from "@/lib/speech";
 import { normalize, scorePronunciation, shuffle, toTiles, type WordMatch } from "@/lib/textCheck";
+import { Emoji } from "./Emoji";
 import type {
   AiCheckResponse, Learner, ListenBuildExercise, ListenChoiceExercise, ReadingExercise, SpeakExercise, WriteExercise,
 } from "@/lib/types";
@@ -27,7 +28,6 @@ export interface ExerciseProps<E> {
   onSubmit: (v: Verdict) => void;
 }
 
-const isEmojiOnly = (s: string) => /^[\p{Extended_Pictographic}‍️\s\d⃣]+$/u.test(s);
 
 /* ------------------------------ Listening: choose ------------------------------ */
 
@@ -58,7 +58,7 @@ export function ListenChoice({ ex, learner, locked, onSubmit }: ExerciseProps<Li
           const state = !locked ? "" : o.i === ex.answer ? "!border-green-500 !bg-green-500/15" : o.i === picked ? "!border-red-500 !bg-red-500/15" : "opacity-60";
           return (
             <button key={o.i} disabled={locked} onClick={() => choose(o.i)} className={`card flex items-center gap-4 p-4 text-left text-lg font-medium transition active:scale-[0.98] ${state}`}>
-              {o.emoji && <span className={kids ? "text-5xl" : "text-3xl"}>{o.emoji}</span>}
+              {o.emoji && <Emoji e={o.emoji} size={kids ? 76 : 48} />}
               {!(kids && o.emoji) && <span>{o.label}</span>}
               {kids && o.emoji && <span className="text-base muted">{o.label}</span>}
             </button>
@@ -150,7 +150,7 @@ export function Reading({ ex, qIndex, learner, locked, onSubmit }: ExerciseProps
   return (
     <div>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">📖 {ex.title}</h2>
+        <h2 className="text-xl font-bold"><Emoji e="📖" /> {ex.title}</h2>
         <SpeakButton text={ex.lines.map((l) => l.replace(/^[A-Z]: /, "")).join(" ")} size="sm" />
       </div>
       <p className="mt-1 text-xs muted">Нажми на любое слово, чтобы увидеть перевод</p>
@@ -219,8 +219,8 @@ export function Write({ ex, learner, locked, onSubmit }: ExerciseProps<WriteExer
 
   return (
     <div>
-      <h2 className="text-xl font-bold">✍️ {ex.promptRu}</h2>
-      {ex.hintRu && <p className="mt-1 text-sm muted">💡 {ex.hintRu}</p>}
+      <h2 className="text-xl font-bold"><Emoji e="✍️" /> {ex.promptRu}</h2>
+      {ex.hintRu && <p className="mt-1 text-sm muted"><Emoji e="💡" /> {ex.hintRu}</p>}
       <div className="mt-6">
         {tileMode ? (
           <TileBuilder
@@ -294,7 +294,7 @@ export function Speak({ ex, learner, locked, onSubmit }: ExerciseProps<SpeakExer
 
   return (
     <div>
-      <h2 className="text-xl font-bold">🗣️ Повтори вслух</h2>
+      <h2 className="text-xl font-bold"><Emoji e="🗣️" /> Повтори вслух</h2>
       <div className="card mt-6 p-5 text-center">
         <p className="text-2xl font-semibold leading-snug">
           {marks ? marks.map((m, i) => <span key={i} className={m.ok ? "text-green-600" : "text-red-500"}>{m.word} </span>) : ex.phrase}

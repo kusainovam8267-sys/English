@@ -7,6 +7,7 @@ import { useApp } from "@/lib/store";
 import { AVATARS } from "@/lib/mode";
 import { speak } from "@/lib/speech";
 import type { AgeMode } from "@/lib/types";
+import { Emoji } from "@/components/Emoji";
 
 const AGE_OPTIONS: { mode: AgeMode; emoji: string; title: string; sub: string }[] = [
   { mode: "kids", emoji: "🧸", title: "Kids", sub: "5–8 лет · картинки, озвучка, звёздочки" },
@@ -54,7 +55,7 @@ export default function Start() {
             <div className="mt-6 grid gap-3">
               {AGE_OPTIONS.map((o) => (
                 <button key={o.mode} onClick={() => chooseAge(o.mode)} className="card flex items-center gap-4 p-4 text-left transition active:scale-[0.98]">
-                  <span className="text-4xl">{o.emoji}</span>
+                  <Emoji e={o.emoji} size={56} />
                   <span>
                     <span className="block text-lg font-semibold">{o.title}</span>
                     <span className="block text-sm muted">{o.sub}</span>
@@ -72,7 +73,7 @@ export default function Start() {
             <p className="mt-6 mb-2 font-semibold">Выбери аватар</p>
             <div className="grid grid-cols-8 gap-2">
               {AVATARS.map((a) => (
-                <button key={a} onClick={() => setAvatar(a)} className={`aspect-square rounded-xl text-2xl transition ${a === avatar ? "scale-110 ring-2" : "opacity-70"}`} style={{ background: "var(--card)", ["--tw-ring-color" as string]: "var(--accent)" }}>{a}</button>
+                <button key={a} onClick={() => setAvatar(a)} className={`grid aspect-square place-items-center rounded-xl transition ${a === avatar ? "scale-110 ring-2" : "opacity-70"}`} style={{ background: "var(--card)", ["--tw-ring-color" as string]: "var(--accent)" }}><Emoji e={a} size="72%" /></button>
               ))}
             </div>
             <button disabled={!name.trim()} onClick={() => setStep(2)} className="btn-primary mt-8 w-full">Дальше <ArrowRight size={18} /></button>

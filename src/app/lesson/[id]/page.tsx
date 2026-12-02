@@ -13,6 +13,7 @@ import { speak, stopSpeaking } from "@/lib/speech";
 import { SpeakButton } from "@/components/SpeakButton";
 import { ListenBuild, ListenChoice, Reading, Speak, Write, type Verdict } from "@/components/exercises";
 import { SKILL_LABEL, type Exercise, type Skill, type VocabItem } from "@/lib/types";
+import { Emoji, EmojiText } from "@/components/Emoji";
 
 type Step = { type: "vocab"; items: VocabItem[] } | { type: "ex"; ex: Exercise; qIndex: number };
 
@@ -130,11 +131,11 @@ export default function LessonPage() {
             style={{ background: verdict.correct ? "color-mix(in srgb, #16a34a 14%, var(--card))" : "color-mix(in srgb, #dc2626 12%, var(--card))" }}
           >
             <div className="mx-auto max-w-xl">
-              <p className={`text-lg font-bold ${verdict.correct ? "text-green-700" : "text-red-700"}`}>{verdict.correct ? praise : "Не совсем…"}</p>
+              <p className={`text-lg font-bold ${verdict.correct ? "text-green-700" : "text-red-700"}`}>{verdict.correct ? <EmojiText text={praise} /> : "Не совсем…"}</p>
               {verdict.note && <p className="mt-1 text-sm">{verdict.note}</p>}
               {verdict.solution && (
                 <div className="mt-1 flex items-center gap-2">
-                  <p className="text-sm"><span className="muted">{verdict.correct ? "Ещё лучше так: " : "Правильно: "}</span><b>{verdict.solution}</b></p>
+                  <p className="text-sm">{!verdict.correct && <span className="muted">Правильно: </span>}<b>{verdict.solution}</b></p>
                   {/[a-z]/i.test(verdict.solution) && <SpeakButton text={verdict.solution.split(" — ")[0]} size="sm" withSlow={false} />}
                 </div>
               )}
@@ -158,7 +159,7 @@ function VocabIntro({ items, title, autoSpeak, onDone }: { items: VocabItem[]; t
     <div className="flex flex-col items-center text-center">
       <p className="text-sm font-semibold muted">Новые слова · {title}</p>
       <motion.div key={k} initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} className="card mt-6 flex w-full flex-col items-center gap-3 p-8">
-        <span className="text-8xl">{item.emoji}</span>
+        <Emoji e={item.emoji} size={136} label={item.en} />
         <p className="text-3xl font-bold">{item.en}</p>
         <p className="text-lg muted">{item.ru}</p>
         <SpeakButton text={item.en} />
@@ -183,9 +184,9 @@ function Finish({ summary, kids, showXp, showStars }: {
   return (
     <div className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center overflow-hidden px-4 text-center">
       {confetti.map((c, j) => (
-        <motion.span key={j} className="pointer-events-none absolute top-0 text-2xl" style={{ left: `${c.x}%` }} initial={{ y: -40, opacity: 1 }} animate={{ y: "110vh", rotate: 360, opacity: 0.8 }} transition={{ duration: 2.4, delay: c.d, ease: "easeIn" }}>{c.e}</motion.span>
+        <motion.span key={j} className="pointer-events-none absolute top-0 text-2xl" style={{ left: `${c.x}%` }} initial={{ y: -40, opacity: 1 }} animate={{ y: "110vh", rotate: 360, opacity: 0.8 }} transition={{ duration: 2.4, delay: c.d, ease: "easeIn" }}><Emoji e={c.e} size={30} /></motion.span>
       ))}
-      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200 }} className="text-7xl">🏆</motion.div>
+      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200 }} ><Emoji e="🏆" size={120} /></motion.div>
       <h1 className="mt-4 text-3xl font-extrabold">Урок пройден!</h1>
       <p className="mt-1 muted">Правильно {summary.correct} из {summary.total}</p>
       {showStars && (
@@ -199,7 +200,7 @@ function Finish({ summary, kids, showXp, showStars }: {
       )}
       <div className="mt-6 flex gap-3">
         {showXp && <span className="card flex items-center gap-1 px-4 py-2 font-bold accent"><Zap size={18} />+{summary.xpGained} XP</span>}
-        {!kids && <span className="card px-4 py-2 font-bold text-orange-500">🔥 {summary.streak}</span>}
+        {!kids && <span className="card px-4 py-2 font-bold text-orange-500"><Emoji e="🔥" /> {summary.streak}</span>}
       </div>
       <Link href="/learn" className="btn-primary mt-10 w-full text-lg">Продолжить</Link>
     </div>

@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { useApp } from "@/lib/store";
 import { mode, playerLevel } from "@/lib/mode";
 import { LEVEL_LABEL } from "@/lib/types";
+import { Emoji } from "./Emoji";
 
 const NAV = [
   { href: "/learn", label: "Путь", icon: Map },
@@ -34,7 +35,7 @@ export function AppShell({ children, requireLevel = true }: { children: ReactNod
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <header className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 py-3 backdrop-blur" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
         <Link href="/profile" className="flex min-w-0 items-center gap-2">
-          <span className="text-2xl">{learner.avatar}</span>
+          <Emoji e={learner.avatar} size={38} />
           <span className="min-w-0">
             <span className="block truncate font-semibold leading-tight">{learner.name}</span>
             {learner.level && <span className="block text-xs muted">{LEVEL_LABEL[learner.level]}</span>}

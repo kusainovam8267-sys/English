@@ -8,6 +8,7 @@ import { ALL_LESSONS } from "@/content/course";
 import { useApp } from "@/lib/store";
 import { playerLevel } from "@/lib/mode";
 import { LEVELS, LEVEL_LABEL, SKILL_LABEL, type AgeMode, type Skill } from "@/lib/types";
+import { Emoji, EmojiText } from "@/components/Emoji";
 
 export default function ProfilePage() {
   return (
@@ -30,7 +31,7 @@ function Profile() {
   return (
     <div className="grid gap-4 pt-2">
       <div className="card flex items-center gap-4 p-4">
-        <span className="text-5xl">{learner.avatar}</span>
+        <Emoji e={learner.avatar} size={64} />
         <div className="flex-1">
           <p className="text-xl font-bold">{learner.name}</p>
           <p className="text-sm muted">{learner.level ? LEVEL_LABEL[learner.level] : "уровень не определён"} · уровень игрока {pl.level}</p>
@@ -67,7 +68,7 @@ function Profile() {
           <p className="mb-2 text-sm muted">Режим интерфейса</p>
           <div className="grid grid-cols-3 gap-2">
             {(Object.keys(AGE_LABEL) as AgeMode[]).map((a) => (
-              <button key={a} onClick={() => update({ ageMode: a })} className={`${learner.ageMode === a ? "btn-primary" : "btn-ghost"} !px-2 !py-2 text-sm`}>{AGE_LABEL[a]}</button>
+              <button key={a} onClick={() => update({ ageMode: a })} className={`${learner.ageMode === a ? "btn-primary" : "btn-ghost"} !px-2 !py-2 text-sm`}><EmojiText text={AGE_LABEL[a]} /></button>
             ))}
           </div>
         </div>
@@ -119,7 +120,7 @@ function Profile() {
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
     <div className="card p-3">
-      <p className="text-xl font-bold">{value}</p>
+      <p className="text-xl font-bold">{typeof value === "string" ? <EmojiText text={value} /> : value}</p>
       <p className="text-xs muted">{label}</p>
     </div>
   );

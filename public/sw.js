@@ -1,6 +1,6 @@
 // Minimal offline-first service worker: precache the shell, cache-first for
 // static assets, network-first for pages, never cache API calls.
-const CACHE = "english-path-v1";
+const CACHE = "english-path-v2";
 const SHELL = ["/", "/learn", "/dictionary", "/profile", "/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

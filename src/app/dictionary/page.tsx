@@ -7,6 +7,7 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { useApp } from "@/lib/store";
 import { shuffle } from "@/lib/textCheck";
 import type { DictEntry } from "@/lib/types";
+import { Emoji } from "@/components/Emoji";
 
 export default function DictionaryPage() {
   return (
@@ -38,7 +39,7 @@ function Dictionary() {
       </div>
       {learner.dictionary.length === 0 ? (
         <div className="card mt-6 p-6 text-center muted">
-          <p className="text-4xl">📒</p>
+          <p><Emoji e="📒" size={64} /></p>
           <p className="mt-2">Здесь появятся слова из уроков. В текстах нажимай на слово и добавляй его кнопкой «+ В мой словарь».</p>
         </div>
       ) : (
@@ -81,7 +82,7 @@ function Flashcards({ words, onClose }: { words: DictEntry[]; onClose: () => voi
   if (!card) {
     return (
       <div className="pt-10 text-center">
-        <p className="text-5xl">🎉</p>
+        <p><Emoji e="🎉" size={80} /></p>
         <p className="mt-3 text-xl font-bold">Знаю {known} из {deck.length}</p>
         <button onClick={onClose} className="btn-primary mt-6">Готово</button>
       </div>
