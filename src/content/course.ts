@@ -123,10 +123,91 @@ export const COURSE: Unit[] = [
           sp("I am nine years old.", "Мне девять лет."),
           lb("I have two brothers", ["three", "sister"]),
         ]),
+      lesson("u3l3", "Husband and wife", "Муж и жена",
+        [v("wife", "жена", "👰"), v("husband", "муж", "🤵"), v("son", "сын", "👦"), v("daughter", "дочь", "👧"), v("grandmother", "бабушка", "👵"), v("grandfather", "дедушка", "👴")],
+        [
+          lc("wife", "Кто это?", [o("муж", "🤵"), o("жена", "👰"), o("дочь", "👧")], 1),
+          lc("grandfather", "Кто это?", [o("дедушка", "👴"), o("бабушка", "👵"), o("сын", "👦")], 0),
+          rd("Our family", [
+            "My name is Anna.", "My husband's name is Mark.", "We have a son and a daughter.",
+            "Our son is six and our daughter is four.", "My grandmother lives with us.",
+          ], [
+            rq("Who is Mark?", ["Anna's brother", "Anna's husband", "Anna's son"], 1, "Кто такой Марк?"),
+            rq("How many children do they have?", ["one", "two", "three"], 1, "Сколько у них детей?"),
+          ]),
+          wr("Напиши «Это моя жена»", "This is my wife", ["husband", "his"], ["This's my wife"]),
+          sp("This is my husband.", "Это мой муж."),
+          lb("We have a son and a daughter", ["sister", "has"]),
+        ]),
+      lesson("u3l4", "Relatives", "Родственники",
+        [
+          v("aunt", "тётя", "👩‍🦰"), v("uncle", "дядя", "🧔"), v("cousin", "двоюродный брат / сестра", "🧑"),
+          v("nephew", "племянник", "👦"), v("niece", "племянница", "👧"),
+          v("mother-in-law", "свекровь / тёща (мама мужа или жены)", "👵"),
+          v("father-in-law", "свёкор / тесть (папа мужа или жены)", "👴"),
+        ],
+        [
+          lc("uncle", "Кто это?", [o("тётя", "👩‍🦰"), o("дядя", "🧔"), o("племянница", "👧")], 1),
+          lc("nephew", "Что значит это слово?", [o("племянник", "👦"), o("двоюродный брат", "🧑"), o("дядя", "🧔")], 0),
+          lc("father-in-law", "Кто такой father-in-law?", [o("отчим"), o("свёкор или тесть"), o("дедушка")], 1),
+          rd("Family words", [
+            "A: Who is that woman?", "B: That's my mother-in-law, my husband's mother.",
+            "A: And the boy?", "B: He's my nephew. He is my sister's son.",
+            "A: Is the girl your niece?", "B: No, she's my cousin. She is my aunt's daughter.",
+          ], [
+            rq("Who is the mother-in-law?", ["the husband's mother", "the sister's daughter", "the aunt"], 0, "Кто такая mother-in-law?"),
+            rq("Who is the nephew?", ["the aunt's son", "the sister's son", "the husband's brother"], 1, "Кто такой nephew?"),
+          ]),
+          wr("Напиши «Моя тёща — врач»", "My mother-in-law is a doctor", ["father-in-law", "are"], [],
+            "И свекровь, и тёща по-английски — mother-in-law"),
+          sp("He is my nephew.", "Он мой племянник."),
+          lb("She is my aunt's daughter", ["son", "uncle"]),
+        ]),
     ],
   },
   {
-    id: "u4", order: 4, level: "A1", emoji: "🍎", color: "from-rose-400 to-red-500",
+    id: "u8", order: 4, level: "A1", emoji: "😊", color: "from-indigo-400 to-sky-500",
+    title: "Feelings", titleRu: "Эмоции и чувства",
+    lessons: [
+      lesson("u8l1", "How do you feel?", "Как ты себя чувствуешь?",
+        [v("happy", "счастливый, радостный", "😊"), v("sad", "грустный", "😢"), v("angry", "сердитый", "😠"), v("tired", "уставший", "😴"), v("scared", "испуганный", "😨")],
+        [
+          lc("happy", "Какое это чувство?", [o("грустный", "😢"), o("счастливый", "😊"), o("сердитый", "😠")], 1),
+          lc("I am tired", "Что чувствует человек?", [o("уставший", "😴"), o("испуганный", "😨"), o("счастливый", "😊")], 0),
+          lc("scared", "Какое это чувство?", [o("сердитый", "😠"), o("грустный", "😢"), o("испуганный", "😨")], 2),
+          rd("After school", [
+            "A: Hi, Tom! How are you?", "B: I'm tired.", "A: Why are you tired?",
+            "B: I played football all day!", "A: Are you happy?", "B: Yes, very happy!",
+          ], [
+            rq("How does Tom feel?", ["sad", "tired", "scared"], 1, "Как себя чувствует Том?"),
+            rq("What did Tom do?", ["played football", "watched TV", "read a book"], 0, "Что делал Том?"),
+          ]),
+          wr("Напиши «Я счастлив»", "I am happy", ["sad", "is"], ["I'm happy"]),
+          sp("I am happy today.", "Сегодня я счастлив."),
+          lb("How are you today", ["is", "happy"]),
+        ]),
+      lesson("u8l2", "Because…", "Потому что…",
+        [v("surprised", "удивлённый", "😮"), v("bored", "скучающий (мне скучно)", "🥱"), v("excited", "в восторге, в предвкушении", "🤩"), v("worried", "обеспокоенный", "😟")],
+        [
+          lc("I'm bored", "Что чувствует человек?", [o("в восторге", "🤩"), o("ему скучно", "🥱"), o("удивлён", "😮")], 1),
+          lc("She is worried", "Что она чувствует?", [o("беспокоится", "😟"), o("радуется", "😊"), o("сердится", "😠")], 0),
+          rd("A birthday", [
+            "It was my birthday yesterday.", "In the morning I was sad because my friends didn't call me.",
+            "In the evening I came home and opened the door.", "All my friends were there! I was very surprised.",
+            "Now I'm excited because we are going to the cinema.",
+          ], [
+            rq("Why was the writer sad in the morning?", ["it was raining", "the friends didn't call", "there was no cake"], 1, "Почему автору было грустно утром?"),
+            rq("How does the writer feel now?", ["excited", "bored", "worried"], 0, "Что автор чувствует сейчас?"),
+          ]),
+          wr("Переведи: «Мне грустно, потому что идёт дождь»", "I am sad because it is raining", ["happy", "rain"],
+            ["I'm sad because it's raining", "I am sad because it's raining", "I'm sad because it is raining"]),
+          sp("I'm excited because it's Friday!", "Я в восторге, потому что пятница!"),
+          lb("She is worried about the test", ["happy", "for"]),
+        ]),
+    ],
+  },
+  {
+    id: "u4", order: 5, level: "A1", emoji: "🍎", color: "from-rose-400 to-red-500",
     title: "Food & Orders", titleRu: "Еда и заказы",
     lessons: [
       lesson("u4l1", "I like apples", "Я люблю яблоки",
@@ -160,7 +241,7 @@ export const COURSE: Unit[] = [
     ],
   },
   {
-    id: "u5", order: 5, level: "A2", emoji: "⏰", color: "from-violet-400 to-purple-500",
+    id: "u5", order: 6, level: "A2", emoji: "⏰", color: "from-violet-400 to-purple-500",
     title: "My Day", titleRu: "Мой день",
     lessons: [
       lesson("u5l1", "Daily routine", "Распорядок дня",
@@ -196,7 +277,7 @@ export const COURSE: Unit[] = [
     ],
   },
   {
-    id: "u6", order: 6, level: "A2", emoji: "✈️", color: "from-teal-400 to-cyan-500",
+    id: "u6", order: 7, level: "A2", emoji: "✈️", color: "from-teal-400 to-cyan-500",
     title: "Travel & Past", titleRu: "Путешествия и прошлое",
     lessons: [
       lesson("u6l1", "Last summer", "Прошлым летом",
@@ -232,7 +313,7 @@ export const COURSE: Unit[] = [
     ],
   },
   {
-    id: "u7", order: 7, level: "B1", emoji: "💬", color: "from-fuchsia-400 to-pink-500",
+    id: "u7", order: 8, level: "B1", emoji: "💬", color: "from-fuchsia-400 to-pink-500",
     title: "Plans & Opinions", titleRu: "Планы и мнения",
     lessons: [
       lesson("u7l1", "Future plans", "Планы на будущее",

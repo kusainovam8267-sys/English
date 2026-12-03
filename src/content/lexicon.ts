@@ -57,6 +57,20 @@ const BASE: Record<string, [string, string?]> = {
   quickly: ["быстро", "ˈkwɪkli"], however: ["однако", "haʊˈevə"], agree: ["соглашаться", "əˈɡriː"], students: ["студенты, ученики", "ˈstjuːdnts"],
   use: ["использовать", "juːz"], during: ["во время", "ˈdjʊərɪŋ"], lessons: ["уроки", "ˈlesnz"], rule: ["правило", "ruːl"],
   would: ["бы", "wʊd"], allow: ["разрешать", "əˈlaʊ"], only: ["только", "ˈəʊnli"], breaks: ["перемены", "breɪks"],
+  wife: ["жена", "waɪf"], husband: ["муж", "ˈhʌzbənd"], son: ["сын", "sʌn"], daughter: ["дочь", "ˈdɔːtə"],
+  grandmother: ["бабушка", "ˈɡrænmʌðə"], grandfather: ["дедушка", "ˈɡrænfɑːðə"], children: ["дети", "ˈtʃɪldrən"],
+  live: ["жить", "lɪv"], mark: ["Марк (имя)"], aunt: ["тётя", "ɑːnt"], uncle: ["дядя", "ˈʌŋkl"],
+  cousin: ["двоюродный брат / сестра", "ˈkʌzn"], nephew: ["племянник", "ˈnefjuː"], niece: ["племянница", "niːs"],
+  "mother-in-law": ["свекровь / тёща", "ˈmʌðər ɪn lɔː"], "father-in-law": ["свёкор / тесть", "ˈfɑːðər ɪn lɔː"],
+  who: ["кто", "huː"], woman: ["женщина", "ˈwʊmən"], boy: ["мальчик", "bɔɪ"], girl: ["девочка", "ɡɜːl"],
+  "he's": ["он (he is)", "hiːz"], "she's": ["она (she is)", "ʃiːz"], why: ["почему", "waɪ"], play: ["играть", "pleɪ"],
+  all: ["весь, все", "ɔːl"], very: ["очень", "ˈveri"], happy: ["счастливый, радостный", "ˈhæpi"], sad: ["грустный", "sæd"],
+  tired: ["уставший", "ˈtaɪəd"], scared: ["испуганный", "skeəd"], surprised: ["удивлённый", "səˈpraɪzd"],
+  bored: ["скучающий", "bɔːd"], excited: ["в восторге", "ɪkˈsaɪtɪd"], worried: ["обеспокоенный", "ˈwʌrid"],
+  birthday: ["день рождения", "ˈbɜːθdeɪ"], yesterday: ["вчера", "ˈjestədeɪ"], "didn't": ["не (в прошлом)", "ˈdɪdnt"],
+  call: ["звонить", "kɔːl"], came: ["пришёл (come)", "keɪm"], home: ["дом, домой", "həʊm"], open: ["открывать", "ˈəʊpən"],
+  door: ["дверь", "dɔː"], were: ["были", "wɜː"], there: ["там", "ðeə"], now: ["сейчас", "naʊ"], cinema: ["кино", "ˈsɪnəmə"],
+  today: ["сегодня", "təˈdeɪ"], about: ["о, насчёт", "əˈbaʊt"], test: ["тест, контрольная", "test"],
   tom: ["Том (имя)"], anna: ["Анна (имя)"], lily: ["Лили (имя)"], kate: ["Кейт (имя)"], sam: ["Сэм (имя)"], max: ["Макс (имя)"],
 };
 
@@ -81,6 +95,11 @@ export function lookup(token: string): LexEntry | undefined {
   if (!w) return undefined;
   const direct = LEX.get(w);
   if (direct) return direct;
+  // possessive: husband's → husband
+  if (w.endsWith("'s")) {
+    const base = LEX.get(w.slice(0, -2));
+    if (base) return { ...base, word: w, ru: `${base.ru} (чей? — 's)` };
+  }
   // naive stemming: plural / 3rd person / -ed / -ing
   for (const suffix of ["es", "s", "ed", "d", "ing"]) {
     if (w.endsWith(suffix)) {
